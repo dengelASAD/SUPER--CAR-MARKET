@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Car Craze</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card-preview {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            color: white;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .chip {
+            width: 50px;
+            height: 35px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body style="min-height: 100vh; background: var(--bg-darker);">
+
+    <!-- Navbar -->
+    <nav class="navbar" style="position: sticky; background: rgba(15, 23, 42, 0.9);">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Car Craze <span
+                    style="font-size: 0.8rem; background: var(--accent); padding: 0.2rem 0.5rem; border-radius: 4px; vertical-align: middle;">CHECKOUT</span></a>
+            <a href="index.html" style="color: var(--text-muted);"><i class="fas fa-times"></i> Cancel</a>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 4rem; display: flex; gap: 3rem; flex-wrap: wrap;">
+
+        <!-- Order Summary -->
+        <div style="flex: 1; min-width: 300px;">
+            <h2 style="margin-bottom: 1.5rem;">Order Summary</h2>
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <div id="order-loading" style="text-align: center; padding: 2rem;">Loading order details...</div>
+
+                <div id="order-content" style="display: none;">
+                    <img id="order-img" src="" onerror="this.src='images/car-1.jpg'"
+                        style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;">
+                    <h3 id="order-title" style="margin-bottom: 0.5rem;">-</h3>
+                    <p id="order-features" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">-
+                    </p>
+
+                    <div
+                        style="border-top: 1px solid var(--glass-border); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--text-muted);">Total Due</span>
+                        <span id="order-price"
+                            style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div style="flex: 1; min-width: 350px;">
+            <h2 style="margin-bottom: 1.5rem;">Payment Details</h2>
+
+            <div class="card-preview">
+                <div>
+                    <div class="chip"></div>
+                    <i class="fas fa-wifi" style="font-size: 1.5rem; opacity: 0.8;"></i>
+                </div>
+                <div style="font-size: 1.4rem; letter-spacing: 2px;" id="card-number-display">#### #### #### ####</div>
+                <div
+                    style="display: flex; justify-content: space-between; font-size: 0.9rem; text-transform: uppercase;">
+                    <span id="card-holder-display">Card Holder</span>
+                    <span id="card-expiry-display">MM/YY</span>
+                </div>
+            </div>
+
+            <form id="payment-form" class="glass-panel" style="padding: 2rem; display: grid; gap: 1.5rem;">
+                <div>
+                    <label>Card Number</label>
+                    <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label>Expiration</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div>
+                        <label>CVC</label>
+                        <input type="text" id="card-cvc" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Cardholder Name</label>
+                    <input type="text" id="card-holder" placeholder="John Doe" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 1rem;">
+                    <i class="fas fa-lock"></i> Pay Securely
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/checkout.js"></script>
+    <script type="module" src="js/auth-nav.js"></script>
+</body>
+
+</html>

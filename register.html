@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Car Craze</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body
+    style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--bg-darker);">
+
+    <div class="glass-panel" style="padding: 2.5rem; width: 100%; max-width: 450px; text-align: center;">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Create Account</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Join Car Craze to buy and sell premium cars.</p>
+
+        <form id="register-form">
+            <div style="margin-bottom: 1rem; text-align: left;">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="John Doe" required>
+            </div>
+
+            <div style="margin-bottom: 1rem; text-align: left;">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+
+            <div style="margin-bottom: 1rem; text-align: left;">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="johndoe" required>
+            </div>
+
+            <div style="margin-bottom: 1rem; text-align: left;">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div style="margin-bottom: 2rem; text-align: left;">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+
+            <p id="msg" style="margin-top: 1rem; display: none;"></p>
+        </form>
+
+        <p style="margin-top: 1.5rem; color: var(--text-muted);">
+            Already have an account? <a href="login.html" style="color: var(--primary); text-decoration: none;">Sign
+                In</a>
+        </p>
+    </div>
+
+    <script type="module">
+        import { register } from './js/data.js';
+
+        const form = document.getElementById('register-form');
+        const msg = document.getElementById('msg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = form.fullName.value;
+            const email = form.email.value;
+            const username = form.username.value;
+            const password = form.password.value;
+            const confirmPassword = form.confirmPassword.value;
+
+            if (password !== confirmPassword) {
+                msg.textContent = "Passwords do not match!";
+                msg.style.color = "#ef4444";
+                msg.style.display = "block";
+                return;
+            }
+
+            const res = await register({ fullName, email, username, password });
+
+            if (res.success) {
+                msg.textContent = "Account created successfully! Redirecting...";
+                msg.style.color = "#22c55e";
+                msg.style.display = "block";
+                setTimeout(() => window.location.href = 'login.html', 1500);
+            } else {
+                msg.textContent = res.message || "Registration failed.";
+                msg.style.color = "#ef4444";
+                msg.style.display = "block";
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buy Cars | Car Craze</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">Car Craze</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="buy.html" class="active">Buy</a></li>
+          <li><a href="parts.html">Car Parts</a></li>
+          <li><a href="sell.html">Sell</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero" style="min-height: 40vh; padding-top: 100px">
+      <div class="hero-bg"></div>
+      <div
+        class="container"
+        style="text-align: center; position: relative; z-index: 10"
+      >
+        <h1 class="hero-title" style="font-size: 3rem">
+          Find Your Perfect Match
+        </h1>
+        <p class="hero-subtitle">
+          Browse our exclusive collection of premium vehicles.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div
+      class="container"
+      style="display: flex; gap: 2rem; margin-bottom: 4rem; flex-wrap: wrap"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="glass-panel"
+        style="
+          padding: 1.5rem;
+          width: 300px;
+          height: fit-content;
+          flex-shrink: 0;
+        "
+      >
+        <h3
+          style="
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+          "
+        >
+          Filters
+        </h3>
+
+        <div style="margin-bottom: 1.5rem">
+          <label
+            style="
+              display: block;
+              margin-bottom: 0.5rem;
+              color: var(--text-muted);
+            "
+            >Vehicle Type</label
+          >
+          <select
+            id="filter-type"
+            style="
+              width: 100%;
+              padding: 0.5rem;
+              background: white;
+              border: 1px solid var(--glass-border);
+              color: var(--text-main);
+              border-radius: 0.25rem;
+            "
+          >
+            <option value="all">All Types</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Coupe">Coupe</option>
+            <option value="Sports">Sports</option>
+            <option value="Hatchback">Hatchback</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 1.5rem">
+          <label
+            style="
+              display: block;
+              margin-bottom: 0.5rem;
+              color: var(--text-muted);
+            "
+            >Condition</label
+          >
+          <select
+            id="filter-condition"
+            style="
+              width: 100%;
+              padding: 0.5rem;
+              background: white;
+              border: 1px solid var(--glass-border);
+              color: var(--text-main);
+              border-radius: 0.25rem;
+            "
+          >
+            <option value="all">All Cars</option>
+            <option value="new">New Cars</option>
+            <option value="used">Used Cars</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 1.5rem">
+          <label
+            style="
+              display: block;
+              margin-bottom: 0.5rem;
+              color: var(--text-muted);
+            "
+            >Max Price</label
+          >
+          <input
+            type="range"
+            id="filter-price"
+            min="50000"
+            max="200000"
+            step="5000"
+            value="200000"
+            style="width: 100%"
+          />
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.875rem;
+              color: var(--text-muted);
+              margin-top: 0.25rem;
+            "
+          >
+            <span>$50k</span>
+            <span id="price-value">$200k</span>
+          </div>
+        </div>
+
+        <button id="reset-filters" class="btn btn-outline" style="width: 100%">
+          Reset Filters
+        </button>
+      </aside>
+
+      <!-- Car Grid -->
+      <main style="flex: 1">
+        <div
+          class="grid-cols-3"
+          id="buy-grid"
+          style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))"
+        >
+          <!-- Javascript will populate this -->
+        </div>
+        <div
+          id="no-results"
+          style="
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+          "
+        >
+          <h3>No cars found matching your criteria.</h3>
+          <p>Try adjusting your filters.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggler">
+      <i
+        class="fas fa-comment-dots"
+        style="color: white; font-size: 1.5rem"
+      ></i>
+    </button>
+    <div class="chatbot-window">
+      <div class="chat-header">
+        <span>Car Expert</span>
+        <span class="chat-close"><i class="fas fa-times"></i></span>
+      </div>
+      <div class="chat-box">
+        <div class="message bot">Hello! Need help filtering results?</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message..." />
+        <button><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <script type="module" src="js/buy.js"></script>
+    <script type="module" src="js/chatbot.js"></script>
+    <script type="module" src="js/auth-nav.js"></script>
+  </body>
+</html>

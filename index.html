@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Craze | Find Your Dream Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Car Craze</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="buy.html">Buy</a></li>
+                <li><a href="parts.html">Car Parts</a></li>
+                <li><a href="sell.html">Sell</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg">
+            <!-- Abstract shapes or gradient background can go here -->
+        </div>
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; width: 100%;">
+            <div class="hero-content" style="flex: 1; min-width: 300px;">
+                <h1 class="hero-title">Experience the <br> Thrill of Driving.</h1>
+                <p class="hero-subtitle">Discover a curated collection of the world's finest automobiles. Buy, sell, and
+                    upgrade your lifestyle today.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="buy.html" class="btn btn-primary">Browse Cars</a>
+                    <a href="sell.html" class="btn btn-outline">Sell Your Car</a>
+                </div>
+            </div>
+
+            <!-- Decorative 3D Effect / Image (Right Side) -->
+            <div style="flex: 1; min-width: 300px; position: relative; z-index: 1; display: flex; justify-content: flex-end;">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=2070&auto=format&fit=crop"
+                    alt="Hero Car" class="floating"
+                    style="border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); width: 100%; max-width: 600px; object-fit: cover;">
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Section -->
+    <section class="featured section-padding" style="padding: 5rem 0;">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 3rem;">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Featured Arrivals</h2>
+                    <p style="color: var(--text-muted);">Handpicked vehicles just for you.</p>
+                </div>
+                <a href="buy.html" style="color: var(--primary); font-weight: 600;">View All <i
+                        class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid-cols-3" id="featured-grid">
+                <!-- Cars will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2024 Car Craze. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot HTML -->
+    <button class="chatbot-toggler">
+        <i class="fas fa-comment-dots" style="color: white; font-size: 1.5rem;"></i>
+    </button>
+    <div class="chatbot-window">
+        <div class="chat-header">
+            <span>Car Expert</span>
+            <span class="chat-close"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="chat-box">
+            <div class="message bot">Hello! I can help you find your dream car or answer questions about selling.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type a message...">
+            <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/chatbot.js"></script>
+    <script type="module" src="js/auth-nav.js"></script>
+</body>
+
+</html>

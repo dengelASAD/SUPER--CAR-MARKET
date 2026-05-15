@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Parts | Car Craze</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">Car Craze</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="buy.html">Buy</a></li>
+          <li><a href="parts.html" class="active">Car Parts</a></li>
+          <li><a href="sell.html">Sell</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero" style="min-height: 40vh; padding-top: 100px">
+      <div class="hero-bg"></div>
+      <div
+        class="container"
+        style="text-align: center; position: relative; z-index: 10"
+      >
+        <h1 class="hero-title" style="font-size: 3rem">Upgrade Your Ride</h1>
+        <p class="hero-subtitle">
+          Premium parts and accessories for performance and style.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div
+      class="container"
+      style="display: flex; gap: 2rem; margin-bottom: 4rem; flex-wrap: wrap"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="glass-panel"
+        style="
+          padding: 1.5rem;
+          width: 300px;
+          height: fit-content;
+          flex-shrink: 0;
+        "
+      >
+        <h3
+          style="
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+          "
+        >
+          Filters
+        </h3>
+
+        <div style="margin-bottom: 1.5rem">
+          <label
+            style="
+              display: block;
+              margin-bottom: 0.5rem;
+              color: var(--text-muted);
+            "
+            >Category</label
+          >
+          <select
+            id="filter-category"
+            style="
+              width: 100%;
+              padding: 0.5rem;
+              background: white;
+              border: 1px solid var(--glass-border);
+              color: var(--text-main);
+              border-radius: 0.25rem;
+            "
+          >
+            <option value="all">All Categories</option>
+            <option value="Tires">Tires</option>
+            <option value="Brakes">Brakes</option>
+            <option value="Engine">Engine</option>
+            <option value="Wheels">Wheels</option>
+            <option value="Body">Body</option>
+            <option value="Paint">Paint</option>
+            <option value="Interior">Interior</option>
+            <option value="Suspension">Suspension</option>
+          </select>
+        </div>
+
+        <button id="reset-filters" class="btn btn-outline" style="width: 100%">
+          Reset Filters
+        </button>
+      </aside>
+
+      <!-- Parts Grid -->
+      <main style="flex: 1">
+        <div
+          class="grid-cols-3"
+          id="parts-grid"
+          style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))"
+        >
+          <!-- Javascript will populate this -->
+        </div>
+        <div
+          id="no-results"
+          style="
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+          "
+        >
+          <h3>No parts found matching your criteria.</h3>
+          <p>Try adjusting your filters.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggler">
+      <i
+        class="fas fa-comment-dots"
+        style="color: white; font-size: 1.5rem"
+      ></i>
+    </button>
+    <div class="chatbot-window">
+      <div class="chat-header">
+        <span>Parts Expert</span>
+        <span class="chat-close"><i class="fas fa-times"></i></span>
+      </div>
+      <div class="chat-box">
+        <div class="message bot">Looking for specific parts? Ask me!</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message..." />
+        <button><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <script type="module" src="js/parts.js"></script>
+    <script type="module" src="js/chatbot.js"></script>
+    <script type="module" src="js/auth-nav.js"></script>
+  </body>
+</html>

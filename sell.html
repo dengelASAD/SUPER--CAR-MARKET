@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Car | Car Craze</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Car Craze</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="buy.html">Buy</a></li>
+                <li><a href="parts.html">Car Parts</a></li>
+                <li><a href="sell.html" class="active">Sell</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero" style="min-height: 40vh; padding-top: 100px;">
+        <div class="hero-bg"></div>
+        <div class="container" style="text-align: center; position: relative; z-index: 10;">
+            <h1 class="hero-title" style="font-size: 3rem;">Sell Your Car Fast</h1>
+            <p class="hero-subtitle">Get the best value for your vehicle with our premium listing service.</p>
+        </div>
+    </header>
+
+    <!-- Sell Form -->
+    <div class="container" style="max-width: 800px; margin-bottom: 4rem;">
+        <div class="glass-panel" style="padding: 2rem;">
+            <form id="sell-form" style="display: grid; gap: 1.5rem;">
+                <!-- Car Details -->
+                <h3 style="border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Vehicle Information
+                </h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label>Make</label>
+                        <input type="text" placeholder="e.g. BMW" required>
+                    </div>
+                    <div>
+                        <label>Model</label>
+                        <input type="text" placeholder="e.g. M4" required>
+                    </div>
+                    <div>
+                        <label>Year</label>
+                        <input type="number" placeholder="2020" required>
+                    </div>
+                    <div>
+                        <label>Mileage</label>
+                        <input type="text" placeholder="e.g. 15,000 miles" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Image URL</label>
+                    <input type="url" id="sell-image" placeholder="https://images.unsplash.com/..." required>
+                </div>
+
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button type="submit" id="sell-submit-btn" class="btn btn-primary" style="width: 100%; max-width: 300px;">List My
+                        Car</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggler">
+        <i class="fas fa-comment-dots" style="color: white; font-size: 1.5rem;"></i>
+    </button>
+    <div class="chatbot-window">
+        <!-- Chatbot content reused -->
+        <div class="chat-header">
+            <span>Car Expert</span>
+            <span class="chat-close"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="chat-box">
+            <div class="message bot">Thinking about selling? I can explain how our valuation works.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type a message...">
+            <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="js/chatbot.js"></script>
+    <script type="module" src="js/auth-nav.js"></script>
+    <script type="module">
+        import { addCar } from './js/data.js';
+
+        const sellForm = document.getElementById('sell-form');
+        const submitBtn = document.getElementById('sell-submit-btn');
+
+        sellForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            const inputs = sellForm.querySelectorAll('input');
+            const carData = {
+                brand: inputs[0].value,
+                title: `${inputs[0].value} ${inputs[1].value}`, // Make + Model
+                year: parseInt(inputs[2].value),
+                mileage: inputs[3].value,
+                price: parseInt(inputs[4].value),
+                fullName: inputs[5].value,
+                email: inputs[6].value,
+                image: inputs[7].value,
+                type: 'SUV', // Default/placeholder for seller form
+                condition: 'used',
+                description: `Seller: ${inputs[5].value}. Contact: ${inputs[6].value}`,
+                status: 'pending'
+            };
+
+            try {
+                const result = await addCar(carData);
+                if (result) {
+                    alert('Thank you! Your car listing has been submitted for admin review.');
+                    sellForm.reset();
+                } else {
+                    alert('Failed to submit listing. Please try again.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred during submission.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'List My Car';
+            }
+        });
+    </script>
+</body>
+
+</html>

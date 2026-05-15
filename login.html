@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Car Craze</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=2" />
+  </head>
+
+  <body
+    style="
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--bg-darker);
+    "
+  >
+    <div
+      class="glass-panel"
+      style="padding: 2.5rem; width: 100%; max-width: 450px; text-align: center"
+    >
+      <!-- Step 1: Selection -->
+      <div id="selection-step">
+        <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem">Welcome Back</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2.5rem">
+          Select your login type to continue
+        </p>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+          "
+        >
+          <div
+            id="select-user"
+            class="glass-panel"
+            style="
+              padding: 1.5rem;
+              cursor: pointer;
+              transition: var(--transition);
+              border: 1px solid rgba(0, 0, 0, 0.05);
+              background: rgba(255, 255, 255, 0.4);
+            "
+          >
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem">👤</div>
+            <h3 style="font-size: 1.1rem">User Login</h3>
+          </div>
+
+          <div
+            id="select-admin"
+            class="glass-panel"
+            style="
+              padding: 1.5rem;
+              cursor: pointer;
+              transition: var(--transition);
+              border: 1px solid rgba(0, 0, 0, 0.05);
+              background: rgba(255, 255, 255, 0.4);
+            "
+          >
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem">🔐</div>
+            <h3 style="font-size: 1.1rem">Admin Login</h3>
+          </div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.9rem">
+          Don't have an account?
+          <a
+            href="register.html"
+            style="color: var(--primary); font-weight: 600"
+            >Register Now</a
+          >
+        </p>
+      </div>
+
+      <!-- Step 2: Form -->
+      <div id="form-step" style="display: none">
+        <button
+          id="back-btn"
+          style="
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0;
+          "
+        >
+          ← Back to selection
+        </button>
+
+        <h2 id="login-title" style="font-size: 2rem; margin-bottom: 0.5rem">
+          User Login
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem">
+          Please enter your credentials.
+        </p>
+
+        <form id="login-form">
+          <div style="margin-bottom: 1.25rem; text-align: left">
+            <label>Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+
+          <div style="margin-bottom: 2rem; text-align: left">
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="width: 100%; padding: 1rem; font-size: 1.1rem"
+          >
+            Sign In
+          </button>
+
+          <p
+            id="error-msg"
+            style="
+              color: #ef4444;
+              margin-top: 1.25rem;
+              display: none;
+              font-size: 0.9rem;
+              font-weight: 500;
+            "
+          >
+            Invalid credentials. Please try again.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      import { login } from "./js/data.js";
+
+      const selectionStep = document.getElementById("selection-step");
+      const formStep = document.getElementById("form-step");
+      const loginTitle = document.getElementById("login-title");
+      const selectUser = document.getElementById("select-user");
+      const selectAdmin = document.getElementById("select-admin");
+      const backBtn = document.getElementById("back-btn");
+      const form = document.getElementById("login-form");
+      const errorMsg = document.getElementById("error-msg");
+
+      let selectedRole = "user";
+
+      // Hover effects for selection cards
+      [selectUser, selectAdmin].forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.transform = "translateY(-5px)";
+          card.style.borderColor = "var(--primary)";
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "translateY(0)";
+          card.style.borderColor = "rgba(0,0,0,0.05)";
+        });
+      });
+
+      // Role selection logic
+      selectUser.addEventListener("click", () => {
+        selectedRole = "user";
+        showForm("User Login");
+      });
+
+      selectAdmin.addEventListener("click", () => {
+        selectedRole = "admin";
+        showForm("Admin Login");
+      });
+
+      backBtn.addEventListener("click", () => {
+        selectionStep.style.display = "block";
+        formStep.style.display = "none";
+      });
+
+      function showForm(title) {
+        loginTitle.innerText = title;
+        selectionStep.style.display = "none";
+        formStep.style.display = "block";
+        errorMsg.style.display = "none";
+        form.reset();
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const username = form.username.value;
+        const password = form.password.value;
+
+        const success = await login(username, password);
+
+        if (success) {
+          const actualRole = localStorage.getItem("userRole");
+
+          // Extra check: Ensure they are logging into the right role
+          if (actualRole !== selectedRole) {
+            errorMsg.innerText = `This account is not registered as an ${selectedRole}.`;
+            errorMsg.style.display = "block";
+            return;
+          }
+
+          if (actualRole === "admin") {
+            window.location.href = "admin.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        } else {
+          errorMsg.innerText = "Invalid credentials. Please try again.";
+          errorMsg.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>
